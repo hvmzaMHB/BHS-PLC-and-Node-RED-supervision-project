@@ -1,30 +1,27 @@
-# Baggage Handling System (BHS) — TIA Portal & Node-RED Simulation
+# 🚀 BHS — Baggage Handling System Supervision & Control
 
-Simulation and supervision project for an industrial **Baggage Handling System (BHS)** built with **Siemens TIA Portal (S7-1200 / PLCSIM)** and **Node-RED**, without Factory I/O.
+Système automatisé de tri, de contrôle de sûreté et de supervision pour convoyeurs de bagages aéroportuaires, combinant un automate **Siemens S7-1200 (TIA Portal / PLCSIM)** et une interface **Node-RED Dashboard** (supervision temps réel et simulation des capteurs).
 
-## Architecture Overview
+## 📌 Architecture du Système
 
-* **PLC Logic (`TIA Portal / S7-1200 / PLCSIM`):**
-  * `FC1_CheckIn`: handles bag entry (`Cap_CheckIn` / `SIM-Cap_CheckIn`), check-in conveyor (`KM_Conv_CheckIn`), total bag count (`Total_Bagages`), and transfer to the collector zone (`Cap_Zone_Collecteur`).
-  * `FC2_XRay`: controls X-Ray conveyor (`KM_Conv_XRay`), checks bag status (`SIM-XRay_Bagage_OK`), and triggers rejection (`EV_Rejet_XRay`), security alarm (`Voyant_Alarme_Secu`), and suspect counter (`Total_Suspects`) when needed.
-  * `FC3_Merge_Tri`: manages line convergence (`KM_Ligne_A`, `KM_Ligne_B` to `KM_Conv_Principal` via `Cap_Merge_A`) and routing (`Dest_Choisie` -> `Dest_Valise`) using pushers (`EV_Pusher_1`, `EV_Pusher_2`) on `Cap_Pusher_1` / `Cap_Pusher_2` toward carousels (`KM_Carrousels`), updating `Total_Sortie_1` and `Total_Sortie_2`.
-  * `FC4_Defauts_Bourrage`: detects jams/blockages (such as prolonged sensor occupancy on `Cap_Merge_A`), raises `Alarme_Bourrage`, stops the affected line (`KM_Ligne_B`), and resets after clearing the fault and pulsing `ACQ`.
-* **Data Exchange (`s7 in` / `s7 out`):**
-  * Connected via a non-optimized shared data block (`DB7` / `DB9` or `DB_NodeRED`).
-  * `s7 out` sends commands (`start`, `STOP`, `ACQ`), target route (`Dest_Choisie`), and simulated sensor triggers (`SIM-Cap_...`, `SIM-XRay_Bagage_OK`).
-  * `s7 in` reads cycle state (`Cycle_Actif`), alarms (`Alarme_Bourrage`, `Voyant_Alarme_Secu`), active destination (`Dest_Valise`), actuator states (`KM_...`, `EV_...`), and counters (`Total_Bagages`, `Total_Suspects`, `Total_Sortie_1`, `Total_Sortie_2`).
-* **Supervision (`Node-RED`):**
-  * Provides operator controls, live status indicators, counters, and visual/SVG supervision.
+- **Niveau Automatisme (PLC) :** Siemens S7-1200 (TIA Portal) structuré en blocs fonctionnels (`FC1_CheckIn`, `FC2_XRay`, `FC3_Merge_Tri`, `FC4_Defauts_Bourrage`) pour le séquencement, le routage et la détection de défauts.
+- **Passerelle & Échange de Données :** Communication S7 (`s7 in` / `s7 out`) via un bloc de données partagé non optimisé (`DB_NodeRED` / `DB9`) reliant l'automate à Node-RED.
+- **Supervision & Simulation (IHM) :** Node-RED Dashboard permettant le pilotage opérateur (`start`, `STOP`, `ACQ`, choix de voie), la simulation directe des capteurs (`SIM-Cap_...`) et le suivi des compteurs et alarmes.
 
-## Repository Structure
+## ⚙️ Fonctionnalités Clés
 
-```text
-bhs-tia-nodered/
-├── README.md
-├── tia-portal/
-│   └── project-or-exports/
-├── node-red/
-│   └── flows.json
-└── docs/
-    ├── supervision-ui.png
-    └── test-scenarios.md
+- **Prise en Charge & Check-In (`FC1`) :** Gestion de l'entrée des bagages (`SIM-Cap_CheckIn`), pilotage des convoyeurs d'amenée (`KM_Conv_CheckIn`) et comptage global (`Total_Bagages`).
+- **Contrôle de Sûreté X-Ray (`FC2`) :** Inspection des bagages (`SIM-XRay_Bagage_OK`) avec déviation automatique vers la voie de rejet (`EV_Rejet_XRay`), alarme sécurité (`Voyant_Alarme_Secu`) et suivi des suspects (`Total_Suspects`).
+- **Convergence & Tri Automatique (`FC3`) :** Gestion des jonctions (`Cap_Merge_A`) et aiguillage vers les sorties (`Dest_Choisie` 1 ou 2) via vérins poussoirs (`EV_Pusher_1`, `EV_Pusher_2`) et compteurs par voie (`Total_Sortie_1`, `Total_Sortie_2`).
+- **Détection de Bourrage & Acquittement (`FC4`) :** Surveillance des blocages sur ligne avec déclenchement de `Alarme_Bourrage`, arrêt sécurisé de la ligne concernée (`KM_Ligne_B`) et réarmement après dégagement et impulsion `ACQ`.
+
+## 🧪 Scénarios de Test (depuis Node-RED)
+
+1. **Démarrage & Routage :** Impulsion sur `start` et sélection de `Dest_Choisie` (`1` ou `2`) -> passage de `Cycle_Actif` à `true`.
+2. **Cycle Nominal :** Activation séquentielle de `SIM-Cap_CheckIn` -> `SIM-Cap_Collecteur` -> `SIM-XRay_Bagage_OK` (`true`) -> `SIM-Cap_Merge_A` -> `SIM-Cap_Pusher_1` / `2` -> incrémentation de `Total_Bagages` et de la sortie choisie.
+3. **Rejet Sûreté X-Ray :** Passage d'un bagage avec `SIM-XRay_Bagage_OK` à `false` -> activation de `EV_Rejet_XRay`, `Voyant_Alarme_Secu` et `Total_Suspects`, puis acquittement via `ACQ`.
+4. **Gestion de Bourrage :** Maintien prolongé de `SIM-Cap_Merge_A` à `true` -> déclenchement de `Alarme_Bourrage` et arrêt de `KM_Ligne_B`, puis libération du capteur et impulsion sur `ACQ`.
+
+## 🛠️ Stack Technique
+
+Siemens TIA Portal (S7-1200) · PLCSIM · Node-RED · Node-RED Dashboard · node-red-contrib-s7
