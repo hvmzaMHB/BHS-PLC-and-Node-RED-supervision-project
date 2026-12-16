@@ -1,0 +1,1409 @@
+[
+    {
+        "id": "62d433bda9aa6d24",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "81c5aec22874a160",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.0",
+        "name": "",
+        "x": 1060,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "eae18d1e20f56be8",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.1",
+        "name": "",
+        "x": 1060,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "dc7c6caabd980a47",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.2",
+        "name": "",
+        "x": 1060,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "fa110abdd6908d6d",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB9,INT2",
+        "name": "",
+        "x": 1060,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "2111c0b6e45ee0f5",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "STOP",
+        "tooltip": "",
+        "group": "7f6de42ac8c11b50",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 770,
+        "y": 360,
+        "wires": [
+            [
+                "eae18d1e20f56be8"
+            ]
+        ]
+    },
+    {
+        "id": "56a51418363b5b90",
+        "type": "ui_numeric",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "Dest_Choisie",
+        "tooltip": "",
+        "group": "7f6de42ac8c11b50",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "wrap": false,
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "className": "",
+        "x": 770,
+        "y": 480,
+        "wires": [
+            [
+                "fa110abdd6908d6d"
+            ]
+        ]
+    },
+    {
+        "id": "eb3bc0d448359418",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "start",
+        "tooltip": "",
+        "group": "7f6de42ac8c11b50",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 790,
+        "y": 300,
+        "wires": [
+            [
+                "81c5aec22874a160"
+            ]
+        ]
+    },
+    {
+        "id": "0ca308c88c654fbf",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "ACQ",
+        "tooltip": "",
+        "group": "7f6de42ac8c11b50",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 770,
+        "y": 420,
+        "wires": [
+            [
+                "dc7c6caabd980a47"
+            ]
+        ]
+    },
+    {
+        "id": "df0d9ad0ba7d0f53",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.3",
+        "name": "",
+        "x": 1080,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "59f97e79a75b33c3",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-Cap_CheckIn",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 2,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 830,
+        "y": 580,
+        "wires": [
+            [
+                "df0d9ad0ba7d0f53"
+            ]
+        ]
+    },
+    {
+        "id": "d0bf5c5d1db7d60b",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.4",
+        "name": "",
+        "x": 1080,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "f4dcc6c035657a31",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-Cap_Collecteur",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 6,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 840,
+        "y": 640,
+        "wires": [
+            [
+                "d0bf5c5d1db7d60b"
+            ]
+        ]
+    },
+    {
+        "id": "08eafb329aeab6f3",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.5",
+        "name": "",
+        "x": 1080,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "13656c2e678d0658",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-XRay_Bagage_OK",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 13,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 850,
+        "y": 700,
+        "wires": [
+            [
+                "08eafb329aeab6f3"
+            ]
+        ]
+    },
+    {
+        "id": "c77cbf1a357d210a",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X0.6",
+        "name": "",
+        "x": 1080,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "31471904bfd6ec47",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-Cap_Merge_A",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 17,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 830,
+        "y": 780,
+        "wires": [
+            [
+                "c77cbf1a357d210a"
+            ]
+        ]
+    },
+    {
+        "id": "a09cdba78fd306f1",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X1.0",
+        "name": "",
+        "x": 1080,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "02792dc966b44a93",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-Cap_Pusher_1",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 21,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 830,
+        "y": 860,
+        "wires": [
+            [
+                "a09cdba78fd306f1"
+            ]
+        ]
+    },
+    {
+        "id": "d6410a47625b6f10",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB7,X1.1",
+        "name": "",
+        "x": 1080,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "1e90197aa2ff811b",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "SIM-Cap_Pusher_2",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 25,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 830,
+        "y": 940,
+        "wires": [
+            [
+                "d6410a47625b6f10"
+            ]
+        ]
+    },
+    {
+        "id": "b2a135a7b7fc1ea6",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 1,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Conv_CheckIn",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "116acceba02e24eb",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.0",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 660,
+        "wires": [
+            [
+                "b2a135a7b7fc1ea6"
+            ]
+        ]
+    },
+    {
+        "id": "2dea2c8a6148f35f",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 2,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Conv_Principal",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "8176a4e319bd363f",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.1",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 740,
+        "wires": [
+            [
+                "2dea2c8a6148f35f"
+            ]
+        ]
+    },
+    {
+        "id": "bcd88171d536a5f7",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 3,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Conv_XRay",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "19954fde0b52606b",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.2",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 800,
+        "wires": [
+            [
+                "bcd88171d536a5f7"
+            ]
+        ]
+    },
+    {
+        "id": "b1c61c67214e1c4e",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 4,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "EV_Rejet_XRay",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "e28ddf237b9fe6fa",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.3",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 860,
+        "wires": [
+            [
+                "b1c61c67214e1c4e"
+            ]
+        ]
+    },
+    {
+        "id": "7e6a484ac0b477de",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 5,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "Voyant_Alarme_Secu",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "aa2163d910151081",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.4",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 940,
+        "wires": [
+            [
+                "7e6a484ac0b477de"
+            ]
+        ]
+    },
+    {
+        "id": "4fcbd52be8bb3450",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 6,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Ligne_A",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "c60452f27316ad17",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.5",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1020,
+        "wires": [
+            [
+                "4fcbd52be8bb3450"
+            ]
+        ]
+    },
+    {
+        "id": "6fe945903c35cbb1",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 7,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Ligne_B",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "755b4321c9d4f835",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.6",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1100,
+        "wires": [
+            [
+                "6fe945903c35cbb1"
+            ]
+        ]
+    },
+    {
+        "id": "c06d871d0dd6d3d8",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 8,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "EV_Pusher_1",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "0feaa391d2dca6aa",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q0.7",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1180,
+        "wires": [
+            [
+                "c06d871d0dd6d3d8"
+            ]
+        ]
+    },
+    {
+        "id": "2f7f91349606c90c",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 9,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "EV_Pusher_2",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "1600954869f4dc1a",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q1.0",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1240,
+        "wires": [
+            [
+                "2f7f91349606c90c"
+            ]
+        ]
+    },
+    {
+        "id": "8683c93e82627f5f",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 10,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "KM_Carrousels",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "6559df32304ab06f",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q1.1",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1300,
+        "wires": [
+            [
+                "8683c93e82627f5f"
+            ]
+        ]
+    },
+    {
+        "id": "88ccf65b1486353b",
+        "type": "ui_led",
+        "z": "62d433bda9aa6d24",
+        "order": 11,
+        "group": "75592f7d0cd7763c",
+        "width": 0,
+        "height": 0,
+        "label": "Alarme_Bourrage",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 470,
+        "y": 1380,
+        "wires": []
+    },
+    {
+        "id": "1f6b1eca32749532",
+        "type": "s7 in",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "mode": "single",
+        "variable": "Q1.2",
+        "diff": true,
+        "name": "",
+        "x": 210,
+        "y": 1380,
+        "wires": [
+            [
+                "88ccf65b1486353b"
+            ]
+        ]
+    },
+    {
+        "id": "504dca3380b753bd",
+        "type": "s7 out",
+        "z": "62d433bda9aa6d24",
+        "endpoint": "05825119f31acb20",
+        "variable": "DB9,X6.4",
+        "name": "",
+        "x": 1160,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "aad1a7248ecbfb44",
+        "type": "ui_switch",
+        "z": "62d433bda9aa6d24",
+        "name": "",
+        "label": "Demande_Scan_XRay",
+        "tooltip": "",
+        "group": "59f5d607194f4f27",
+        "order": 10,
+        "width": 5,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 920,
+        "y": 740,
+        "wires": [
+            [
+                "504dca3380b753bd"
+            ]
+        ]
+    },
+    {
+        "id": "986a97cc4e32c873",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "7f6de42ac8c11b50",
+        "order": 2,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "dad7d36129ffa092",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "7f6de42ac8c11b50",
+        "order": 4,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "f49cbcac131bb794",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "7f6de42ac8c11b50",
+        "order": 6,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "bb9e9bf826367038",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 1,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "e5ccf69e5d6ed76f",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 3,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "0da72af712bb07df",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 4,
+        "width": 14,
+        "height": 1
+    },
+    {
+        "id": "812f77b50e536f41",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 5,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "95a5c6fdfe15f5d0",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 7,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "10e2831c7074b699",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 8,
+        "width": 14,
+        "height": 1
+    },
+    {
+        "id": "65f2200c5be9381c",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 9,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "0f538fbeebbec4be",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 11,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "2f0a1bf6f81b7f12",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 12,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "0bfcf1362aae1e04",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 14,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "2bbb3a450eab1081",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 15,
+        "width": 14,
+        "height": 1
+    },
+    {
+        "id": "15c068c4b96849e5",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 16,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "cb51daaa68599416",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 18,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "88c1b4215b17de5a",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 19,
+        "width": 14,
+        "height": 1
+    },
+    {
+        "id": "115a3fd22455b9eb",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 20,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "0fccffc99bc44786",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 22,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "36154104ee141fac",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 23,
+        "width": 14,
+        "height": 1
+    },
+    {
+        "id": "6a8b39c538b8a637",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 24,
+        "width": 6,
+        "height": 1
+    },
+    {
+        "id": "b313f486f1d63dd9",
+        "type": "ui_spacer",
+        "z": "62d433bda9aa6d24",
+        "name": "spacer",
+        "group": "59f5d607194f4f27",
+        "order": 26,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "05825119f31acb20",
+        "type": "s7 endpoint",
+        "transport": "iso-on-tcp",
+        "address": "192.168.1.22",
+        "port": "102",
+        "rack": "0",
+        "slot": "1",
+        "localtsaphi": "01",
+        "localtsaplo": "00",
+        "remotetsaphi": "01",
+        "remotetsaplo": "00",
+        "connmode": "rack-slot",
+        "adapter": "",
+        "busaddr": 2,
+        "cycletime": 1000,
+        "timeout": 2000,
+        "name": "BHS",
+        "vartable": [
+            {
+                "addr": "DB7,X0.0",
+                "name": "DB7,X0.0"
+            },
+            {
+                "addr": "DB7,X0.1",
+                "name": "DB7,X0.1"
+            },
+            {
+                "addr": "DB7,X0.2",
+                "name": "DB7,X0.2"
+            },
+            {
+                "addr": "DB9,INT2",
+                "name": "DB9,INT2"
+            },
+            {
+                "addr": "DB7,X0.3",
+                "name": "DB7,X0.3"
+            },
+            {
+                "addr": "DB7,X0.4",
+                "name": "DB7,X0.4"
+            },
+            {
+                "addr": "DB7,X0.5",
+                "name": "DB7,X0.5"
+            },
+            {
+                "addr": "DB7,X0.6",
+                "name": "DB7,X0.6"
+            },
+            {
+                "addr": "DB7,X0.7",
+                "name": "DB7,X0.7"
+            },
+            {
+                "addr": "DB7,X1.0",
+                "name": "DB7,X1.0"
+            },
+            {
+                "addr": "DB7,X1.1",
+                "name": "DB7,X1.1"
+            },
+            {
+                "addr": "DB9,X6.4",
+                "name": "DB9,X6.4"
+            },
+            {
+                "addr": "DB9,X6.5",
+                "name": "DB9,X6.5"
+            },
+            {
+                "addr": "DB9,X16.0",
+                "name": "DB9,X16.0"
+            },
+            {
+                "addr": "Q0.0",
+                "name": "Q0.0"
+            },
+            {
+                "addr": "Q0.1",
+                "name": "Q0.1"
+            },
+            {
+                "addr": "Q0.2",
+                "name": "Q0.2"
+            },
+            {
+                "addr": "Q0.3",
+                "name": "Q0.3"
+            },
+            {
+                "addr": "Q0.4",
+                "name": "Q0.4"
+            },
+            {
+                "addr": "Q0.5",
+                "name": "Q0.5"
+            },
+            {
+                "addr": "Q0.6",
+                "name": "Q0.6"
+            },
+            {
+                "addr": "Q0.7",
+                "name": "Q0.7"
+            },
+            {
+                "addr": "Q1.0",
+                "name": "Q1.0"
+            },
+            {
+                "addr": "Q1.1",
+                "name": "Q1.1"
+            },
+            {
+                "addr": "Q1.2",
+                "name": "Q1.2"
+            }
+        ]
+    },
+    {
+        "id": "7f6de42ac8c11b50",
+        "type": "ui_group",
+        "name": "COMMANDE",
+        "tab": "da3c9b91d519cecf",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "59f5d607194f4f27",
+        "type": "ui_group",
+        "name": "SIMULATION",
+        "tab": "da3c9b91d519cecf",
+        "order": 1,
+        "disp": true,
+        "width": 14,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "75592f7d0cd7763c",
+        "type": "ui_group",
+        "name": "ACTIONNEURS",
+        "tab": "da3c9b91d519cecf",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "da3c9b91d519cecf",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
